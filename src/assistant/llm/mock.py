@@ -1,4 +1,6 @@
-from .base import LLMProvider
+from typing import Any
+
+from .base import LLMProvider, LLMResponse
 
 
 class MockLLMProvider(LLMProvider):
@@ -6,3 +8,17 @@ class MockLLMProvider(LLMProvider):
 
     def generate(self, prompt: str) -> str:
         return f"Mock response: {prompt}"
+
+    def generate_with_tools(
+        self,
+        prompt: str,
+        tools: list[dict[str, Any]],
+    ) -> LLMResponse:
+        """Simulate a tool call for testing."""
+        if prompt == "TEST_TOOL_CALL":
+            return LLMResponse(
+                tool_name="echo",
+                tool_arguments={"message": "Tool call successful"},
+            )
+
+        return LLMResponse(text=self.generate(prompt))
