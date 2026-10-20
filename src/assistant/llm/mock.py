@@ -15,6 +15,15 @@ class MockLLMProvider(LLMProvider):
         tools: list[dict[str, Any]],
     ) -> LLMResponse:
         """Simulate a tool call for testing."""
+        if prompt == "TEST_SEND_SMS":
+            return LLMResponse(
+                tool_name="send_sms",
+                tool_arguments={
+                    "phone_number": "+99365000000",
+                    "message": "Salam, bu test SMS-dir.",
+                    },
+            )   
+
         if prompt == "TEST_TOOL_CALL":
             return LLMResponse(
                 tool_name="echo",
